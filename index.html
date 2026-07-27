@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora Índice TyG</title>
-    <!-- Enlace al archivo de manifiesto para que sea instalable -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2563eb">
     <style>
@@ -31,13 +30,13 @@
             padding: 30px;
             border-radius: 16px;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            max-width: 400px;
+            max-width: 450px;
             width: 100%;
             text-align: center;
         }
         .logo svg {
-            width: 80px;
-            height: 80px;
+            width: 70px;
+            height: 70px;
             margin-bottom: 10px;
         }
         h1 {
@@ -48,24 +47,32 @@
         p.subtitle {
             font-size: 0.9rem;
             color: #6b7280;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
         }
         .input-group {
             margin-bottom: 15px;
             text-align: left;
         }
+        .input-group.full-width {
+            grid-column: 1 / -1;
+        }
         label {
             display: block;
             margin-bottom: 5px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
         input {
             width: 100%;
             padding: 10px;
             border: 1px solid #d1d5db;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             box-sizing: border-box;
         }
         input:focus {
@@ -73,37 +80,45 @@
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
         }
+        .btn-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
         button {
-            background-color: var(--primary);
-            color: white;
             border: none;
             padding: 12px;
-            width: 100%;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: bold;
             cursor: pointer;
-            margin-top: 10px;
-            transition: background-color 0.2s;
+            transition: opacity 0.2s;
+            color: white;
+            width: 100%;
         }
-        button:hover {
-            background-color: #1d4ed8;
-        }
+        button:hover { opacity: 0.9; }
+        .btn-primary { background-color: var(--primary); grid-column: 1 / -1; }
+        .btn-secondary { background-color: #6b7280; }
+        .btn-print { background-color: #4b5563; }
+        .btn-whatsapp { background-color: #25d366; }
+        .btn-email { background-color: #ea4335; }
+
         .result-box {
             margin-top: 25px;
             padding: 15px;
             border-radius: 8px;
             background-color: #f8fafc;
             border: 1px solid #e2e8f0;
-            display: none; /* Oculto por defecto */
+            display: none;
         }
         .result-value {
             font-size: 2rem;
             font-weight: bold;
             margin: 10px 0;
         }
-        .risk-high { color: #dc2626; } /* Rojo para riesgo */
-        .risk-low { color: #16a34a; } /* Verde para normal */
+        .risk-high { color: #dc2626; } 
+        .risk-low { color: #16a34a; } 
         .reference {
             font-size: 0.8rem;
             color: #64748b;
@@ -111,13 +126,18 @@
             border-top: 1px solid #e2e8f0;
             padding-top: 10px;
         }
+        @media print {
+            body { background-color: white; padding: 0; }
+            .card { box-shadow: none; border: none; max-width: 100%; }
+            .no-print { display: none !important; }
+            input { border: none; border-bottom: 1px solid #000; border-radius: 0; padding: 5px 0; }
+        }
     </style>
 </head>
 <body>
 
     <div class="card">
-        <!-- Código SVG del Logotipo -->
-        <div class="logo">
+        <div class="logo no-print">
             <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="50" cy="50" r="45" fill="#eff6ff" />
                 <path d="M50 20 L75 50 L50 80 L25 50 Z" fill="#2563eb" opacity="0.8"/>
@@ -126,19 +146,36 @@
         </div>
         
         <h1>Calculadora TyG</h1>
-        <p class="subtitle">Índice Triglicéridos y Glucosa</p>
+        <p class="subtitle no-print">Evaluación de Resistencia a la Insulina</p>
 
-        <div class="input-group">
-            <label for="tg">Triglicéridos (mg/dL):</label>
-            <input type="number" id="tg" placeholder="Ej. 150" required step="any">
+        <div class="form-grid">
+            <div class="input-group full-width">
+                <label for="nombre">Nombre del paciente:</label>
+                <input type="text" id="nombre" placeholder="Ej. Juan Pérez">
+            </div>
+            <div class="input-group">
+                <label for="edad">Edad:</label>
+                <input type="number" id="edad" placeholder="Años">
+            </div>
+            <div class="input-group">
+                <label for="fecha">Fecha:</label>
+                <input type="date" id="fecha">
+            </div>
+            <div class="input-group">
+                <label for="tg">Triglicéridos (mg/dL):</label>
+                <input type="number" id="tg" placeholder="Ej. 100" required step="any">
+            </div>
+            <div class="input-group">
+                <label for="gl">Glucosa en ayuno (mg/dL):</label>
+                <input type="number" id="gl" placeholder="Ej. 90" required step="any">
+            </div>
         </div>
 
-        <div class="input-group">
-            <label for="gl">Glucosa en ayuno (mg/dL):</label>
-            <input type="number" id="gl" placeholder="Ej. 95" required step="any">
+        <div class="btn-container no-print">
+            <button class="btn-primary" onclick="calcularTyG()">Calcular Índice</button>
+            <button class="btn-secondary" onclick="limpiarFormulario()">Limpiar Nuevo</button>
+            <button class="btn-print" onclick="window.print()">Imprimir</button>
         </div>
-
-        <button onclick="calcularTyG()">Calcular Índice</button>
 
         <div id="resultado-contenedor" class="result-box">
             <div>Índice TyG:</div>
@@ -147,60 +184,99 @@
             
             <div class="reference">
                 <strong>Valores de referencia:</strong><br>
-                < 4.5: Bajo riesgo de Resistencia a la Insulina<br>
-                ≥ 4.5: Alta probabilidad de Resistencia a la Insulina
+                < 4.50: Bajo riesgo de Resistencia a la Insulina<br>
+                ≥ 4.50: Alta probabilidad de Resistencia a la Insulina
+            </div>
+            
+            <div class="btn-container no-print" style="margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 15px;">
+                <button class="btn-whatsapp" onclick="enviarWhatsApp()">Enviar WhatsApp</button>
+                <button class="btn-email" onclick="enviarEmail()">Enviar Email</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Registramos el Service Worker para permitir la instalación y actualización automática
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('service-worker.js')
-                    .then(registration => console.log('ServiceWorker registrado con éxito'))
-                    .catch(error => console.log('Fallo en el registro del ServiceWorker:', error));
-            });
-        }
+        window.onload = function() {
+            document.getElementById('fecha').valueAsDate = new Date();
+        };
+
+        let diagnosticoActual = ""; 
 
         function calcularTyG() {
-            // 1. Obtener los valores ingresados por el usuario
             const tg = parseFloat(document.getElementById('tg').value);
             const gl = parseFloat(document.getElementById('gl').value);
 
-            // 2. Validar que los campos no estén vacíos o sean menores o iguales a 0
             if (isNaN(tg) || isNaN(gl) || tg <= 0 || gl <= 0) {
-                alert("Por favor, ingresa valores válidos mayores a 0.");
+                alert("Por favor, ingresa los valores de Triglicéridos y Glucosa.");
                 return;
             }
 
-            // 3. Fórmula matemática: Ln(Triglicéridos x Glucosa / 2)
-            // En JavaScript, Math.log() calcula el logaritmo natural (Ln)
-            const operacion = (tg * gl) / 2;
-            const indiceTyG = Math.log(operacion);
+            const multiplicacion = tg * gl;
+            const indiceTyG = Math.log(multiplicacion) / 2;
+            const puntoDeCorte = 4.50; 
 
-            // 4. Mostrar el contenedor de resultados
             const contenedor = document.getElementById('resultado-contenedor');
             const valorDiv = document.getElementById('valor-resultado');
             const textoDiv = document.getElementById('texto-diagnostico');
-            contenedor.style.display = 'block';
-
-            // 5. Redondear a dos decimales para una fácil lectura
+            
             valorDiv.textContent = indiceTyG.toFixed(2);
-
-            // 6. Lógica de Diagnóstico (Punto de corte = 4.5)
-            // Puedes cambiar el valor 4.5 en esta línea si tu criterio clínico lo requiere
-            const puntoDeCorte = 4.5; 
 
             if (indiceTyG >= puntoDeCorte) {
                 valorDiv.className = 'result-value risk-high';
-                textoDiv.innerHTML = "<strong>Sugerencia:</strong> Alta probabilidad de Resistencia a la Insulina.";
+                diagnosticoActual = "Alta probabilidad de Resistencia a la Insulina ⚠️";
+                textoDiv.innerHTML = `<strong>Sugerencia:</strong> ${diagnosticoActual}.`;
                 textoDiv.className = 'risk-high';
             } else {
                 valorDiv.className = 'result-value risk-low';
-                textoDiv.innerHTML = "<strong>Sugerencia:</strong> Bajo riesgo de Resistencia a la Insulina.";
+                diagnosticoActual = "Bajo riesgo de Resistencia a la Insulina ✅";
+                textoDiv.innerHTML = `<strong>Sugerencia:</strong> ${diagnosticoActual}.`;
                 textoDiv.className = 'risk-low';
             }
+            
+            contenedor.style.display = 'block';
+        }
+
+        function limpiarFormulario() {
+            document.getElementById('nombre').value = '';
+            document.getElementById('edad').value = '';
+            document.getElementById('tg').value = '';
+            document.getElementById('gl').value = '';
+            document.getElementById('fecha').valueAsDate = new Date();
+            document.getElementById('resultado-contenedor').style.display = 'none';
+        }
+
+        // Función modificada con Emojis y Markdown para WhatsApp
+        function generarTextoReporte() {
+            const nombre = document.getElementById('nombre').value || "Paciente No Especificado";
+            const edad = document.getElementById('edad').value || "No especificada";
+            const fecha = document.getElementById('fecha').value;
+            const tg = document.getElementById('tg').value;
+            const gl = document.getElementById('gl').value;
+            const resultado = document.getElementById('valor-resultado').textContent;
+
+            return `🩺 *REPORTE CLÍNICO - ÍNDICE TyG* 🩺\n\n` +
+                   `👤 *Paciente:* ${nombre}\n` +
+                   `📌 *Edad:* ${edad} años\n` +
+                   `📅 *Fecha:* ${fecha}\n\n` +
+                   `🩸 *Valores Registrados:*\n` +
+                   `   • Triglicéridos: ${tg} mg/dL\n` +
+                   `   • Glucosa en ayuno: ${gl} mg/dL\n\n` +
+                   `📊 *Resultado Índice TyG:* *${resultado}*\n` +
+                   `💡 *Evaluación:* ${diagnosticoActual}\n\n` +
+                   `_Generado mediante Calculadora Médica TyG_`;
+        }
+
+        function enviarWhatsApp() {
+            const texto = generarTextoReporte();
+            const url = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+        }
+
+        function enviarEmail() {
+            const texto = generarTextoReporte();
+            const subject = "Reporte de Índice TyG - " + (document.getElementById('nombre').value || "Paciente");
+            const url = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(texto)}`;
+            window.location.href = url;
         }
     </script>
 </body>
